@@ -1,0 +1,17 @@
+services:
+  - type: worker
+    name: anime-world-bot
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: MONGO_URI
+        sync: false
+      - key: DB_NAME
+        value: anime_world
+      - key: OWNER_ID
+        sync: false
+      - key: TIMEZONE
+        value: Asia/Tashkent
